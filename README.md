@@ -69,7 +69,7 @@ The application uses `python-dotenv` to load the key automatically.
 Start the Streamlit application with:
 
 ```bash
-streamlit run main.py
+streamlit run src/main.py
 ```
 
 The app will open in your browser (usually at `http://localhost:8501`).
