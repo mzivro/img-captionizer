@@ -62,9 +62,7 @@ class ImgCaptionizer:
         the raw binary and PIL image representation in session state.
         """
         uploaded_file = st.file_uploader(
-            "Upload an image",
-            type=["png", "jpg", "jpeg"],
-            max_upload_size=50
+            "Upload an image", type=["png", "jpg", "jpeg"], max_upload_size=50
         )
 
         if uploaded_file is not None:
@@ -78,10 +76,7 @@ class ImgCaptionizer:
         Displays the uploaded image if it exists in session state.
         """
         if st.session_state.image is not None:
-            st.image(
-                st.session_state.image,
-                width="stretch"
-            )
+            st.image(st.session_state.image, width="stretch")
 
     def _prompt_section(self):
         """
@@ -91,8 +86,7 @@ class ImgCaptionizer:
         that guides the image caption generation.
         """
         with st.form("Input"):
-            prompt = st.text_input("Enter prompt",
-                                   value="What's in the image?")
+            prompt = st.text_input("Enter prompt", value="What's in the image?")
             submitted = st.form_submit_button("Send", width="stretch")
 
         if submitted:
@@ -106,11 +100,7 @@ class ImgCaptionizer:
         as preformatted text once available.
         """
         if st.session_state.output is not None:
-            st.code(
-                st.session_state.output,
-                language="text",
-                wrap_lines=True
-            )
+            st.code(st.session_state.output, language="text", wrap_lines=True)
 
     def _on_send(self, prompt):
         """
@@ -131,8 +121,7 @@ class ImgCaptionizer:
             return
 
         st.session_state.output = st.session_state.model.send(
-            st.session_state.img_bin,
-            prompt
+            st.session_state.img_bin, prompt
         )
 
         st.rerun()

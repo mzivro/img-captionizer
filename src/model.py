@@ -1,6 +1,6 @@
 import base64
 
-from dotenv import load_dotenv
+from settings import settings
 from openai import OpenAI
 
 
@@ -21,8 +21,7 @@ class Model:
         Expects the `OPENAI_API_KEY` to be available in the environment
         or in a `.env` file.
         """
-        load_dotenv()
-        self.client = OpenAI()
+        self.client = OpenAI(api_key=settings.openai_api_key)
 
     def _encode_image(self, image):
         """
@@ -65,23 +64,20 @@ class Model:
         enc_image = self._encode_image(image)
 
         response = self.client.responses.create(
-            model="gpt-4.1-mini",
+            model=settings.openai_model,
             input=[
                 {
                     "role": "user",
                     "content": [
-                        {
-                            "type": "input_text",
-                            "text": text
-                        },
+                        {"type": "input_text", "text": text},
                         {
                             "type": "input_image",
                             "image_url": f"data:image/jpeg;base64,{enc_image}",
-                            "detail": "high"
-                        }
-                    ]
+                            "detail": "high",
+                        },
+                    ],
                 }
-            ]
+            ],
         )
 
         return response.output_text

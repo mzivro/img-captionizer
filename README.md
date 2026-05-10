@@ -22,7 +22,7 @@ The project is intentionally minimalistic: upload an image, provide a prompt, an
 * **Streamlit** – UI and app framework
 * **OpenAI API** – image understanding and caption generation
 * **Pillow (PIL)** – image handling
-* **python-dotenv** – environment variable management
+* **Pydantic** – environment variable management
 
 
 ---
@@ -58,9 +58,10 @@ Create a `.env` file in the project root:
 
 ```env
 OPENAI_API_KEY=<Your OpenAI API key>
+OPENAI_MODEL=gpt-4.1-mini
 ```
 
-The application uses `python-dotenv` to load the key automatically.
+The application uses `pydantic` to load the key automatically.
 
 ---
 
@@ -69,10 +70,17 @@ The application uses `python-dotenv` to load the key automatically.
 Start the Streamlit application with:
 
 ```bash
-streamlit run src/main.py
+streamlit run src/app.py
 ```
 
 The app will open in your browser (usually at `http://localhost:8501`).
+
+Alternatively run via Docker:
+
+```bash
+docker build -t img-captionizer .
+docker run -p 8501:8501 --env-file .env img-captionizer
+```
 
 ---
 
@@ -98,12 +106,25 @@ The app will open in your browser (usually at `http://localhost:8501`).
 
 ## Limitations & Notes
 
-* Requires a valid OpenAI API key.
 * Image size and quality affect latency and results.
-* No image persistence — everything is kept in session memory.
+* No image persistence - everything is kept in session memory.
+
+---
+
+## Demo
+
+![Demo](./demo.png)
 
 ---
 
 ## License
 
 MIT License. Feel free to use, modify, and build upon this project.
+
+---
+
+## References
+
+Test image made by George Hodan \
+[Source](https://www.publicdomainpictures.net/en/view-image.php?image=49417&picture=landscape) \
+License: [CC0 Public Domain](https://creativecommons.org/publicdomain/zero/1.0/)
