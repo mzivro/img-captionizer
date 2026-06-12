@@ -103,6 +103,8 @@ docker run -p 8501:8501 img-captionizer
 
 ![Demo](./demo.png)
 
+[Try It Out](https://mzivro-img-captionizer.streamlit.app/)
+
 ---
 
 ## License
