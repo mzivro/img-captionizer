@@ -1,6 +1,7 @@
 import streamlit as st
-from PIL import Image
+
 from model import Model
+from PIL import Image
 
 
 class ImgCaptionizer:
@@ -26,8 +27,11 @@ class ImgCaptionizer:
         st.set_page_config(page_title="Image Captionizer", layout="centered")
         st.title("Image Caption Generator")
 
+        if "submitted" not in st.session_state:
+            st.session_state.submitted = False
+
         if "model" not in st.session_state:
-            st.session_state.model = Model()
+            st.session_state.model = None
 
         if "img_bin" not in st.session_state:
             st.session_state.img_bin = None
@@ -49,10 +53,27 @@ class ImgCaptionizer:
         - prompt input
         - output display
         """
-        self._upload_section()
-        self._preview_section()
-        self._prompt_section()
-        self._output_section()
+        self._submit_section()
+
+        if st.session_state.submitted:
+            self._upload_section()
+            self._view_section()
+            self._prompt_section()
+            self._output_section()
+
+    def _submit_section(self):
+        api_key = st.text_input("Enter your OpenAI API key")
+        model = st.text_input("Enter OpenAI model", value="gpt-4.1-mini")
+
+        if st.button("Submit", width="stretch"):
+            try:
+                st.session_state.model = Model(api_key, model)
+
+                st.session_state.submitted = True
+            except Exception as e:
+                st.session_state.submitted = False
+
+                st.error(f"An error has occured: {e}")
 
     def _upload_section(self):
         """
@@ -69,7 +90,7 @@ class ImgCaptionizer:
             st.session_state.img_bin = uploaded_file
             st.session_state.image = Image.open(uploaded_file)
 
-    def _preview_section(self):
+    def _view_section(self):
         """
         Render the image preview section.
 

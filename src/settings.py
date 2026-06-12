@@ -1,51 +1,71 @@
-from pydantic import ValidationError, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import BaseModel, field_validator
 
 
-class Settings(BaseSettings):
+class Settings(BaseModel):
     """
-    Application configuration loaded from environment variables.
+    Configuration model for OpenAI client settings.
 
     Attributes
     ----------
-    openai_api_key : str
-        API key for OpenAI services.
-    openai_model : str
-        OpenAI model.
+    api_key : str
+        API key used to authenticate requests to OpenAI services.
+    model : str, default="gpt-4.1-mini"
+        Name of the OpenAI model to use.
     """
 
-    openai_api_key: str
-    openai_model: str = "gpt-4.1-mini"
+    api_key: str
+    model: str = "gpt-4.1-mini"
 
-    model_config = SettingsConfigDict(env_file=".env", env_prefix="", extra="ignore")
-
-    @field_validator("openai_api_key")
-    def validate_openai_api_key(cls, v):
+    @field_validator("api_key")
+    def validate_api_key(cls, value):
         """
-        Validate OpenAI API key.
+        Validate and normalize the API key.
 
         Parameters
         ----------
-        v : str
-            API key string.
+        value : str
+            API key provided by the user.
 
         Returns
         -------
         str
-            Stripped API key.
+            Trimmed API key string.
 
         Raises
         ------
         ValueError
-            If API key is empty.
+            If the API key is empty after removing whitespace.
         """
-        v = v.strip()
-        if not v:
+        value = value.strip()
+
+        if not value:
             raise ValueError("No OpenAI API key provided")
-        return v
 
+        return value
 
-try:
-    settings = Settings()
-except ValidationError as e:
-    raise RuntimeError(f"Invalid configuration:\n{e}") from e
+    @field_validator("model")
+    def validate_model(cls, value):
+        """
+        Validate and normalize the model name.
+
+        Parameters
+        ----------
+        value : str
+            Model name provided by the user.
+
+        Returns
+        -------
+        str
+            Trimmed model name.
+
+        Raises
+        ------
+        ValueError
+            If the model name is empty after removing whitespace.
+        """
+        value = value.strip()
+
+        if not value:
+            raise ValueError("Model cannot be empty")
+
+        return value

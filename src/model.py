@@ -1,6 +1,6 @@
 import base64
 
-from settings import settings
+from settings import Settings
 from openai import OpenAI
 
 
@@ -12,7 +12,7 @@ class Model:
     image + text prompts to the OpenAI Responses API.
     """
 
-    def __init__(self):
+    def __init__(self, api_key, model):
         """
         Initialize the OpenAI client and load environment variables.
 
@@ -21,7 +21,14 @@ class Model:
         Expects the `OPENAI_API_KEY` to be available in the environment
         or in a `.env` file.
         """
-        self.client = OpenAI(api_key=settings.openai_api_key)
+
+        settings = Settings(
+            api_key=api_key,
+            model=model,
+        )
+
+        self.model = settings.model
+        self.client = OpenAI(api_key=settings.api_key)
 
     def _encode_image(self, image):
         """
@@ -64,7 +71,7 @@ class Model:
         enc_image = self._encode_image(image)
 
         response = self.client.responses.create(
-            model=settings.openai_model,
+            model=self.model,
             input=[
                 {
                     "role": "user",

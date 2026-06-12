@@ -2,7 +2,7 @@
 
 A lightweight Streamlit web application for generating natural-language captions and descriptions for images using OpenAI’s multimodal models.
 
-The project is intentionally minimalistic: upload an image, provide a prompt, and receive a model-generated textual description of the image.
+Upload an image, provide a prompt, and receive a model-generated textual description of the image.
 
 ---
 
@@ -22,7 +22,7 @@ The project is intentionally minimalistic: upload an image, provide a prompt, an
 * **Streamlit** – UI and app framework
 * **OpenAI API** – image understanding and caption generation
 * **Pillow (PIL)** – image handling
-* **Pydantic** – environment variable management
+* **Pydantic** – validation
 
 
 ---
@@ -36,7 +36,7 @@ git clone https://github.com/mzivro/img-captionizer.git
 cd img-captionizer
 ```
 
-### 2. Create a virtual environment (recommended)
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
@@ -49,19 +49,6 @@ venv\Scripts\activate     # Windows
 ```bash
 pip install -r requirements.txt
 ```
-
----
-
-## Environment Variables
-
-Create a `.env` file in the project root:
-
-```env
-OPENAI_API_KEY=<Your OpenAI API key>
-OPENAI_MODEL=gpt-4.1-mini
-```
-
-The application uses `pydantic` to load the key automatically.
 
 ---
 
@@ -79,18 +66,19 @@ Alternatively run via Docker:
 
 ```bash
 docker build -t img-captionizer .
-docker run -p 8501:8501 --env-file .env img-captionizer
+docker run -p 8501:8501 img-captionizer
 ```
 
 ---
 
 ## How It Works
 
-1. The user uploads an image via the Streamlit interface.
-2. The image is encoded to Base64 in memory.
-3. A prompt (e.g. *"What’s in the image?"*) is combined with the image.
-4. Both text and image are sent to OpenAI’s multimodal model.
-5. The model’s textual output is displayed in the UI.
+1. The user enters OpenAI API key and model.
+2. The user uploads an image via the Streamlit interface.
+3. The image is encoded to Base64 in memory.
+4. A prompt (e.g. *"What’s in the image?"*) is combined with the image.
+5. Both text and image are sent to OpenAI’s multimodal model.
+6. The model’s textual output is displayed in the UI.
 
 ---
 
@@ -125,6 +113,6 @@ MIT License. Feel free to use, modify, and build upon this project.
 
 ## References
 
-Test image made by George Hodan \
-[Source](https://www.publicdomainpictures.net/en/view-image.php?image=49417&picture=landscape) \
+Test image made by George Hodan:
+[Source](https://www.publicdomainpictures.net/en/view-image.php?image=49417&picture=landscape) -
 License: [CC0 Public Domain](https://creativecommons.org/publicdomain/zero/1.0/)
